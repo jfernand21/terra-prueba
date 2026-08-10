@@ -1,3 +1,17 @@
+# Binary Authorization Policy and Attestor for CIBUILD
+resource "google_binary_authorization_policy" "binary_auth_test_policy" {
+  project = google_binary_authorization_attestor.attestor-cibuild.project
+
+  description = "Política de autorización binaria de prueba para validar attestaciones del attestor definido en binaryAuth."
+
+  default_admission_rule {
+    evaluation_mode         = "REQUIRE_ATTESTATION"
+    enforcement_mode        = "ENFORCED_BLOCK_AND_AUDIT_LOG"
+    require_attestations_by = [google_binary_authorization_attestor.attestor-cibuild.name]
+  }
+}
+
+
 resource "google_binary_authorization_attestor" "attestor-cibuild" {
   name = "cibuild-attestor"
   attestation_authority_note {
